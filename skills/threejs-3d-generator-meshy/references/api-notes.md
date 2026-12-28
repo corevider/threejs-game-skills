@@ -102,8 +102,8 @@ paths to data URIs automatically and warns above ~9 MB - downscale large concept
 
 - Meshy wins on: humanoid animation (678 mocap clips + text-to-motion vs 16 presets),
   explicit `pose_mode`, retexture with multi-view references, one-call remesh/convert.
-- Tripo wins on: non-humanoid rigs (quadruped/avian/serpentine/aquatic), stylization
-  (lego/voxel/minecraft/voronoi), part generation.
+- Tripo wins on: non-humanoid rigs (quadruped/avian/serpentine/aquatic), part
+  generation.
 - Both: text-to-3D, image-to-3D, quad topology, face limits, PBR.
 
 ## Measured behaviour (verified live, Sept 2026)

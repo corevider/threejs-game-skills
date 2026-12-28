@@ -14,7 +14,7 @@ Resolve `<this-skill-dir>` from the actual loaded skill file. Resolve sibling sk
 This skill and `threejs-3d-generator` do the same job through different providers, so pick deliberately and say which one the assets came from:
 
 - **Meshy** for humanoid characters that need real animation coverage (678 mocap clips plus text-to-motion against Tripo's preset list), for explicit `pose_mode` control, for retexturing from multi-view references, and for one-call remesh/convert.
-- **Tripo** (`threejs-3d-generator`) for non-humanoid rigs — quadruped, avian, serpentine, aquatic — which Meshy's rigger rejects outright, and for stylization (lego/voxel/minecraft/voronoi) and part generation.
+- **Tripo** (`threejs-3d-generator`) for non-humanoid rigs — quadruped, avian, serpentine, aquatic — which Meshy's rigger rejects outright, and for part generation.
 
 Meshy skeletons are Mixamo-like (`mixamorig:*`), so Meshy clips and Mixamo clips interoperate without bone renaming.
 
@@ -129,7 +129,7 @@ For background generation omit `--wait`, retain the printed task ID/checkpoint, 
 
 The helper retries safe status/download reads with bounded backoff, never paid task submissions. Missing credentials, exhausted credits, invalid input, transient errors, and uncertain submissions are reported as distinct categories (table in `references/api-notes.md`). On interruption, resume the existing job rather than starting over. If a POST may have succeeded but no task ID was received, find it in the Meshy dashboard and use `resume CHECKPOINT --task-id RECOVERED_ID`; do not invent an ID or submit a replacement blindly. Without a recoverable ID, report the uncertainty before any potentially duplicate charge.
 
-For coordinated games follow the director's `references/asset-recovery.md`; continue independent implementation while generation runs. Explicitly procedural or no-external-service requests override generated-asset defaults. Record pending jobs and user corrections in the project note, preserving completed assets instead of repeating generation.
+For coordinated games follow `threejs-game-director/references/asset-recovery.md`; continue independent implementation while generation runs. Explicitly procedural or no-external-service requests override generated-asset defaults. Record pending jobs and user corrections in the project note, preserving completed assets instead of repeating generation.
 
 ## Rigging and animation
 
